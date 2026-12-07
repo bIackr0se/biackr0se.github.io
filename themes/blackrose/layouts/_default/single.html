@@ -2,7 +2,7 @@
 <article class="post">
   <header class="post-head">
     <canvas class="inner-rose" data-rose-static aria-hidden="true"></canvas>
-    <p class="kicker mono">
+    <p class="post-meta label">
       {{ if not .Date.IsZero }}{{ .Date.Format "2006.01.02" }}{{ end }}
       {{ with .Params.tags }} &middot; {{ delimit . " / " }}{{ end }}
       {{ if .IsPage }}{{ if not .Date.IsZero }} &middot; {{ .ReadingTime }} min{{ end }}{{ end }}
@@ -16,8 +16,8 @@
   {{ if in (slice "posts" "projects") .Section }}
   <footer class="post-foot">
     <div class="post-nav">
-      {{ with .PrevInSection }}<a class="btn-ghost mono" href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
-      {{ with .NextInSection }}<a class="btn-ghost mono" href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}
+      {{ with .PrevInSection }}<a class="btn-ghost label" href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a class="btn-ghost label" href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}
     </div>
   </footer>
   {{ end }}
