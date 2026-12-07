@@ -2,7 +2,7 @@
 title: "CVE-2026-58196: SSRF in ToolHive, host-side and past the sandbox"
 date: 2026-06-26
 description: "A remote MCP server can drive the ToolHive host into fetching internal URLs, reaching cloud instance metadata from outside the container isolation the tool is built to enforce."
-tags: ["cve", "disclosure", "mcp", "ssrf"]
+tags: ["CVE", "disclosure", "mcp", "ssrf"]
 ---
 
 ## The target
