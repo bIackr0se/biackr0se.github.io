@@ -318,7 +318,7 @@ html.js [data-reveal] {
 }
 html.js [data-reveal].in { opacity: 1; transform: none; }
 /* A card that takes keyboard focus shows at once, without waiting for its reveal. */
-html.js [data-reveal]:focus-within { opacity: 1; transform: none; transition-duration: 120ms; }
+html.js [data-reveal]:focus-within { opacity: 1; transform: none; transition: none; }
 
 /* --- manifesto ---------------------------------------------- */
 .manifesto { position: relative; }
