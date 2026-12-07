@@ -3,7 +3,7 @@ title: "Watching an SSRF Walk Out of the Sandbox"
 date: 2026-06-30
 draft: false
 description: "CVE-2026-58196: a remote MCP server steers the ToolHive host into fetching cloud instance metadata, from the one code path that runs before the container sandbox. Step through the chain."
-tags: ["cve", "ssrf", "mcp", "disclosure"]
+tags: ["CVE", "ssrf", "mcp", "disclosure"]
 ---
 
 A sandbox is only as strong as the code that runs outside it.
