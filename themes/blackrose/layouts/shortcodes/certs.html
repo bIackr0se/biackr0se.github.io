@@ -4,7 +4,7 @@
     <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy" width="{{ .width }}" height="{{ .height }}">
     <span class="cert-body">
       <span class="cert-name">{{ .name }}</span>
-      <span class="cert-meta">{{ .issuer }} &middot; {{ .when }}</span>
+      <span class="cert-meta label">{{ .issuer }} &middot; {{ .when }}</span>
     </span>
   </a>
   {{- end }}
