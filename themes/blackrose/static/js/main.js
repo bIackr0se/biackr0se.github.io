@@ -218,7 +218,6 @@
       } else if (kind === "manifesto") {
         maniRefs = {
           stage: st,
-          kicker: st.querySelector(".kicker"),
           lines: [].slice.call(st.querySelectorAll(".statement .line")),
           copy: st.querySelector(".manifesto-copy"),
           wash: st.querySelector("[data-wash]")
@@ -273,11 +272,10 @@
       if (heroRefs.fade) heroRefs.fade.style.opacity = ramp(p, 0.80, 0.99).toFixed(3);
     };
     /* `entry` runs 0 to 1 while the scene rises into view, before it pins.
-       The kicker and the first line arrive during that rise, so the screen
+       The first line arrives during that rise, so the screen
        after the hero's fade to black is never empty; the later lines and
        the copy follow once the scene is pinned. */
     var applyManifesto = function (p, entry) {
-      if (maniRefs.kicker) maniRefs.kicker.style.opacity = ramp(entry, 0.3, 0.6).toFixed(3);
       maniRefs.lines.forEach(function (ln, i) {
         var t = i === 0 ? ramp(entry, 0.35, 0.85) : ramp(p, 0.04 + (i - 1) * 0.24, 0.2 + (i - 1) * 0.24);
         t = 1 - Math.pow(1 - t, 3);

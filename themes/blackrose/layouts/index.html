@@ -6,12 +6,12 @@
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-fade" data-hero-fade aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="hero-boot mono" data-boot aria-hidden="true"></p>
+    <p class="hero-boot mono" data-smell-ok="terminal boot line of the hero" data-boot aria-hidden="true"></p>
     <h1 class="hero-title glitch" data-glitch="BIACKR0SE"><span>BIACKR0SE</span></h1>
-    <p class="hero-name mono"><span class="nowrap">{{ site.Params.author }}</span> &middot; <span class="nowrap">{{ site.Params.role }}</span></p>
+    <p class="hero-name label"><span class="nowrap">{{ site.Params.author }}</span> &middot; <span class="nowrap">{{ site.Params.role }}</span></p>
     <p class="hero-sub">AI red teaming <em>//</em> security engineering</p>
   </div>
-  <a class="hero-cue mono" href="#manifesto" aria-label="scroll down">scroll<span class="cue-line" aria-hidden="true"></span></a>
+  <a class="hero-cue label" href="#manifesto" aria-label="scroll down">scroll<span class="cue-line" aria-hidden="true"></span></a>
 </section>
 </div>
 
@@ -19,7 +19,6 @@
 <section class="manifesto scene" id="manifesto">
   <div class="manifesto-wash" data-wash aria-hidden="true"></div>
   <div class="manifesto-inner">
-    <p class="kicker mono">[ 00 // thesis ]</p>
     <h2 class="statement">
       <span class="line">I break models</span>
       <span class="line">to make them</span>
@@ -39,14 +38,14 @@
 
 <section class="record" id="record">
   <div class="section-head">
-    <p class="kicker mono" data-reveal>[ 01 // the record ]</p>
+    <h2 class="section-label" data-reveal>The record</h2>
   </div>
   <div class="stat-grid">
     {{ range $i, $s := hugo.Data.home.stats }}
     <div class="stat-card" data-reveal style="--d:{{ mul $i 80 }}ms">
       <span class="stat-n accent" data-count="{{ $s.n }}">{{ $s.n }}</span>
       <span class="stat-label">{{ $s.label }}</span>
-      <span class="stat-sub mono">{{ $s.sub }}</span>
+      <span class="stat-sub label">{{ $s.sub }}</span>
     </div>
     {{ end }}
   </div>
@@ -54,15 +53,14 @@
 
 <section class="domains" id="domains">
   <div class="section-head">
-    <p class="kicker mono" data-reveal>[ 02 // operating domains ]</p>
+    <h2 class="section-label" data-reveal>Operating domains</h2>
   </div>
   <div class="domain-grid">
     {{ range $i, $d := hugo.Data.home.domains }}
     <article class="domain-card" data-reveal style="--d:{{ mul $i 60 }}ms">
-      <span class="domain-index mono">{{ printf "%02d" (add $i 1) }}</span>
       <h3>{{ $d.title }}</h3>
       <p>{{ $d.copy }}</p>
-      <p class="domain-tags mono">{{ delimit $d.tags " / " }}</p>
+      <p class="domain-tags label">{{ delimit $d.tags " / " }}</p>
     </article>
     {{ end }}
   </div>
@@ -70,7 +68,6 @@
 
 <section class="work" id="work">
   <div class="section-head">
-    <p class="kicker mono" data-reveal>[ 03 // selected work ]</p>
     <h2 class="section-title" data-reveal>Proof of<br><span class="accent">damage.</span></h2>
   </div>
   <div class="work-list">
@@ -78,7 +75,7 @@
     <a class="work-item" data-reveal href="{{ if or (hasPrefix $w.url "http") (hasPrefix $w.url "#") }}{{ $w.url }}{{ else }}{{ $w.url | relURL }}{{ end }}" {{ if hasPrefix $w.url "http" }}target="_blank" rel="noopener"{{ end }}>
       <span class="work-index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
       <span class="work-body">
-        <span class="work-kind mono">{{ $w.kind }}</span>
+        <span class="work-kind label">{{ $w.kind }}</span>
         <span class="work-title">{{ $w.title }}</span>
         <span class="work-desc">{{ $w.desc }}</span>
       </span>
@@ -90,17 +87,15 @@
 
 <section class="research" id="research">
   <div class="section-head">
-    <p class="kicker mono" data-reveal>[ 04 // peer-reviewed ]</p>
     <h2 class="section-title" data-reveal>Peer-reviewed<br><span class="accent">research.</span></h2>
   </div>
   {{ with hugo.Data.home.spotlight }}
   <div class="spotlight" data-reveal>
-    <p class="spotlight-kicker mono">{{ .kicker }}</p>
     <h3 class="spotlight-title">{{ .title }}</h3>
     <p class="spotlight-copy">{{ .copy }}</p>
-    <p class="spotlight-venue mono">{{ .venue }}</p>
+    <p class="spotlight-venue label">{{ .venue }}</p>
     {{/* The link comes from the data/publications.yaml entry whose id matches, so it follows that entry from PDF to DOI. */}}
-    {{ range first 1 (where hugo.Data.publications "id" .pub) }}{{ with .url }}<p class="spotlight-link"><a class="btn-ghost mono" href="{{ . | relURL }}" target="_blank" rel="noopener">{{ if strings.HasSuffix . ".pdf" }}read the accepted manuscript{{ else }}read the paper{{ end }} &rarr;</a></p>{{ end }}{{ end }}
+    {{ range first 1 (where hugo.Data.publications "id" .pub) }}{{ with .url }}<p class="spotlight-link"><a class="btn-ghost label" href="{{ . | relURL }}" target="_blank" rel="noopener">{{ if strings.HasSuffix . ".pdf" }}read the accepted manuscript{{ else }}read the paper{{ end }} &rarr;</a></p>{{ end }}{{ end }}
   </div>
   {{ end }}
   {{ partial "publications.html" true }}
@@ -108,31 +103,29 @@
 
 <section class="writing" id="writing">
   <div class="section-head">
-    <p class="kicker mono" data-reveal>[ 05 // transmissions ]</p>
     <h2 class="section-title" data-reveal>Field<br><span class="accent">notes.</span></h2>
   </div>
   <div class="post-list">
     {{ range first 5 (where (where site.RegularPages "Section" "posts") "Params.featured" "ne" false).ByDate.Reverse }}
     <a class="post-row" data-reveal href="{{ .RelPermalink }}">
-      <span class="post-date mono">{{ .Date.Format "2006.01.02" }}</span>
+      <span class="post-date label">{{ .Date.Format "2006.01.02" }}</span>
       <span class="post-title">{{ .Title }}</span>
       <span class="post-desc">{{ .Description }}</span>
     </a>
     {{ end }}
   </div>
-  <p class="more-link" data-reveal><a class="btn-ghost mono" href="{{ "posts/" | relURL }}">all transmissions &rarr;</a></p>
+  <p class="more-link" data-reveal><a class="btn-ghost label" href="{{ "posts/" | relURL }}">all transmissions &rarr;</a></p>
 </section>
 
 <section class="contact" id="contact">
-  <p class="kicker mono" data-reveal>[ 06 // handshake ]</p>
   <h2 class="contact-title glitch" data-glitch="GET IN TOUCH" data-reveal><span>GET IN TOUCH</span></h2>
   <p class="contact-copy" data-reveal>Research collaboration, responsible disclosure, or an interesting target model.</p>
-  <p data-reveal><a class="btn-solid mono" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+  <p data-reveal><a class="btn-solid label" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
   <p class="contact-alt" data-reveal>
-    <a class="btn-ghost mono" href="https://github.com/{{ site.Params.github }}" target="_blank" rel="me noopener">github</a>
-    {{ with site.Params.linkedin }}<a class="btn-ghost mono" href="{{ . }}" target="_blank" rel="me noopener">linkedin</a>{{ end }}
-    {{ with site.Params.scholar }}<a class="btn-ghost mono" href="{{ . }}" target="_blank" rel="me noopener">scholar</a>{{ end }}
-    {{ with site.Params.orcid }}<a class="btn-ghost mono" href="{{ . }}" target="_blank" rel="me noopener">orcid</a>{{ end }}
+    <a class="btn-ghost label" href="https://github.com/{{ site.Params.github }}" target="_blank" rel="me noopener">github</a>
+    {{ with site.Params.linkedin }}<a class="btn-ghost label" href="{{ . }}" target="_blank" rel="me noopener">linkedin</a>{{ end }}
+    {{ with site.Params.scholar }}<a class="btn-ghost label" href="{{ . }}" target="_blank" rel="me noopener">scholar</a>{{ end }}
+    {{ with site.Params.orcid }}<a class="btn-ghost label" href="{{ . }}" target="_blank" rel="me noopener">orcid</a>{{ end }}
   </p>
 </section>
 

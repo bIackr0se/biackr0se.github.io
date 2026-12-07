@@ -3,18 +3,18 @@
     <div class="footer-grid">
       <div class="footer-brand">
         {{ partial "rose-icon.html" . }}
-        <p class="footer-tag mono">AI red teaming // security engineering</p>
-        <p class="footer-line mono">// break things responsibly</p>
+        <p class="footer-tag label">AI red teaming // security engineering</p>
+        <p class="footer-line label">Break things responsibly.</p>
       </div>
       <nav class="footer-col" aria-label="site index">
-        <p class="footer-head mono">index</p>
+        <p class="footer-head label">index</p>
         {{ range site.Menus.main }}
         <a href="{{ .URL | relURL }}">{{ .Name }}</a>
         {{ end }}
         <a href="{{ "feed/" | relURL }}">subscribe</a>
       </nav>
       <div class="footer-col">
-        <p class="footer-head mono">elsewhere</p>
+        <p class="footer-head label">elsewhere</p>
         <a href="https://github.com/{{ site.Params.github }}" rel="me noopener" target="_blank">github</a>
         {{ with site.Params.linkedin }}<a href="{{ . }}" rel="me noopener" target="_blank">linkedin</a>{{ end }}
         {{ with site.Params.scholar }}<a href="{{ . }}" rel="me noopener" target="_blank">scholar</a>{{ end }}
@@ -22,14 +22,14 @@
         <a href="https://owasp.org" rel="noopener" target="_blank">owasp</a>
       </div>
       <div class="footer-col">
-        <p class="footer-head mono">contact</p>
+        <p class="footer-head label">contact</p>
         <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-        <p class="footer-note mono">OWASP member</p>
+        <p class="footer-note label">OWASP member</p>
       </div>
     </div>
-    <p class="footer-copy mono">&copy; {{ now.Format "2006" }} {{ site.Params.author }}</p>
+    <p class="footer-copy label">&copy; {{ now.Format "2006" }} {{ site.Params.author }}</p>
   </div>
-  <div class="statusbar mono" data-statusbar aria-hidden="true">
+  <div class="statusbar mono" data-smell-ok="status strip kept by JR 2026-11-17" data-statusbar aria-hidden="true">
     <span data-sb-utc>UTC --:--:--</span>
     <span data-sb-local>LOCAL --:--:--</span>
     <span data-sb-zone>ZONE ---</span>
