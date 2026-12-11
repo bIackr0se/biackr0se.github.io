@@ -469,8 +469,18 @@ html.js [data-reveal]:focus-within { opacity: 1; transform: none; transition: no
 
 /* --- runs figure: one dot per run, lit when the attack succeeded --- */
 .runs { margin: 0; }
-.runs-panels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem, 3vw, 2.4rem); }
-.runs-count { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.9rem; }
+/* The two panels share row tracks, so their dot grids start on one line
+   even when one count wraps. */
+.runs-panels {
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+.runs-panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.runs-count {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem;
+  align-self: end; margin-bottom: 0.9rem;
+}
 .runs-n {
   font-family: var(--display); font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1;
   color: var(--rose); font-variant-numeric: tabular-nums;

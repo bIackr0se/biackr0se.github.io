@@ -3,10 +3,10 @@
 {{- $toc := and (in (slice "posts" "projects") .Section) (ge (len (findRE `<h2 ` .Content)) 3) -}}
 <div class="post-wrap{{ if $toc }} has-toc{{ end }}">
 {{ if $toc }}
-<nav class="toc" aria-labelledby="toc-head" data-toc>
+<aside class="toc" aria-labelledby="toc-head" data-toc>
   <p class="toc-head" id="toc-head">On this page</p>
   {{ .TableOfContents }}
-</nav>
+</aside>
 {{ end }}
 <article class="post">
   <header class="post-head">

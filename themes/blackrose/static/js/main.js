@@ -82,44 +82,53 @@
   }
 
   /* ---- section index: mark the section being read --------------- */
-  /* Chromium tracks it natively through scroll-target-group and
-     :target-current; elsewhere an observer sets a class. Either way
-     aria-current mirrors the visual state for assistive technology. */
+  /* Chromium marks the link natively through scroll-target-group and
+     :target-current; elsewhere the current section is the last heading
+     above the upper third of the screen (the first one before any). In
+     both cases aria-current mirrors the visual state, and it is synced on
+     load, after scrolling (anchor jumps included) and on resize. */
   var toc = document.querySelector("[data-toc]");
   if (toc) {
     var tocLinks = [].slice.call(toc.querySelectorAll("a[href^='#']"));
+    var tocHeads = tocLinks.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    });
+    var native = !!(window.CSS && CSS.supports("scroll-target-group: auto"));
     var setCurrent = function (link) {
       tocLinks.forEach(function (a) {
         if (a === link) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
+        if (!native) a.classList.toggle("target-current", a === link);
       });
     };
-    if (window.CSS && CSS.supports("scroll-target-group: auto")) {
-      var syncToc = function () { setCurrent(toc.querySelector("a:target-current")); };
-      syncToc();
-      document.addEventListener("scrollend", syncToc);
-      /* a jump to an anchor may end without a scrollend event */
-      var tocTimer = null;
-      window.addEventListener("scroll", function () {
-        clearTimeout(tocTimer);
-        tocTimer = setTimeout(syncToc, 150);
-      }, { passive: true });
-    } else if ("IntersectionObserver" in window) {
-      var byId = {};
-      tocLinks.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });
-      var tocIo = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var link = byId[e.target.id];
-          tocLinks.forEach(function (a) { a.classList.toggle("target-current", a === link); });
-          setCurrent(link);
-        });
-      }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
-      Object.keys(byId).forEach(function (id) {
-        var h = document.getElementById(id);
-        if (h) tocIo.observe(h);
+    var computeCurrent = function () {
+      var line = window.innerHeight * 0.3, cur = 0;
+      tocHeads.forEach(function (h, i) {
+        if (h && h.getBoundingClientRect().top <= line) cur = i;
       });
-    }
+      return tocLinks[cur];
+    };
+    var syncToc = function () {
+      setCurrent(native ? toc.querySelector("a:target-current") : computeCurrent());
+    };
+    var tocQueued = false, tocTimer = null;
+    var queueToc = function () {
+      if (tocQueued) return;
+      tocQueued = true;
+      /* a timer, not rAF: it also runs where frames are paused */
+      setTimeout(function () { tocQueued = false; syncToc(); }, 40);
+    };
+    /* the native state settles a frame after layout, so sync again after it */
+    queueToc();
+    window.addEventListener("load", queueToc);
+    window.addEventListener("resize", queueToc);
+    window.addEventListener("hashchange", queueToc);
+    document.addEventListener("scrollend", queueToc);
+    window.addEventListener("scroll", function () {
+      if (!native) queueToc();
+      clearTimeout(tocTimer);
+      tocTimer = setTimeout(queueToc, 150);
+    }, { passive: true });
   }
 
   /* ---- hero cue: a smooth glide only when motion is allowed ---- */
