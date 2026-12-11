@@ -1,4 +1,13 @@
 {{ define "main" }}
+{{- /* Long writeups get a section index beside the text on wide screens. */ -}}
+{{- $toc := and (in (slice "posts" "projects") .Section) (ge (len (findRE `<h2 ` .Content)) 3) -}}
+<div class="post-wrap{{ if $toc }} has-toc{{ end }}">
+{{ if $toc }}
+<nav class="toc" aria-labelledby="toc-head" data-toc>
+  <p class="toc-head" id="toc-head">On this page</p>
+  {{ .TableOfContents }}
+</nav>
+{{ end }}
 <article class="post">
   <header class="post-head">
     <canvas class="inner-rose" data-rose-static aria-hidden="true"></canvas>
@@ -22,4 +31,5 @@
   </footer>
   {{ end }}
 </article>
+</div>
 {{ end }}

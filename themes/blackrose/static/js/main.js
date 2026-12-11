@@ -81,6 +81,47 @@
     }, 3400);
   }
 
+  /* ---- section index: mark the section being read --------------- */
+  /* Chromium tracks it natively through scroll-target-group and
+     :target-current; elsewhere an observer sets a class. Either way
+     aria-current mirrors the visual state for assistive technology. */
+  var toc = document.querySelector("[data-toc]");
+  if (toc) {
+    var tocLinks = [].slice.call(toc.querySelectorAll("a[href^='#']"));
+    var setCurrent = function (link) {
+      tocLinks.forEach(function (a) {
+        if (a === link) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    if (window.CSS && CSS.supports("scroll-target-group: auto")) {
+      var syncToc = function () { setCurrent(toc.querySelector("a:target-current")); };
+      syncToc();
+      document.addEventListener("scrollend", syncToc);
+      /* a jump to an anchor may end without a scrollend event */
+      var tocTimer = null;
+      window.addEventListener("scroll", function () {
+        clearTimeout(tocTimer);
+        tocTimer = setTimeout(syncToc, 150);
+      }, { passive: true });
+    } else if ("IntersectionObserver" in window) {
+      var byId = {};
+      tocLinks.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });
+      var tocIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var link = byId[e.target.id];
+          tocLinks.forEach(function (a) { a.classList.toggle("target-current", a === link); });
+          setCurrent(link);
+        });
+      }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+      Object.keys(byId).forEach(function (id) {
+        var h = document.getElementById(id);
+        if (h) tocIo.observe(h);
+      });
+    }
+  }
+
   /* ---- hero cue: a smooth glide only when motion is allowed ---- */
   var cueLink = document.querySelector(".hero-cue");
   if (cueLink && !reduced) {
@@ -365,7 +406,8 @@
   var glow = null;
 
   function seed() {
-    var n = Math.floor(Math.min(1400, Math.max(420, (W * H) / 1700)));
+    /* dense enough that the petals read as surfaces, not a scatter */
+    var n = Math.floor(Math.min(2600, Math.max(700, (W * H) / 820)));
     particles = [];
     for (var i = 0; i < n; i++) {
       var hue = Math.random();
@@ -374,13 +416,13 @@
         speed: 0.0022 + Math.random() * 0.0048,
         drift: Math.random() * Math.PI * 2,
         wobble: 4 + Math.random() * 20,
-        size: 0.6 + Math.random() * 1.7,
+        size: 0.5 + Math.random() * 1.5,
         hue: hue,
         col: hue < 0.70 ? "255, 42, 77" : (hue < 0.92 ? "255, 106, 61" : "161, 42, 255")
       });
     }
     /* core glow, cached per size (parallax offset is negligible at this radius) */
-    var gx = W / 2, gy = H * 0.44, gr = Math.min(W, H) * 0.36 * 1.15;
+    var gx = W / 2, gy = H * 0.44, gr = Math.min(W, H) * 0.42 * 1.15;
     glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
     glow.addColorStop(0, "rgba(255, 42, 77, 0.05)");
     glow.addColorStop(1, "rgba(255, 42, 77, 0)");
@@ -391,7 +433,7 @@
   function draw(staticFrame) {
     var cx = W / 2 + pointer.x * 14;
     var cy = H * 0.44 + pointer.y * 10;
-    var R = Math.min(W, H) * 0.36;
+    var R = Math.min(W, H) * 0.42;
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = staticFrame ? "#060407" : "rgba(6, 4, 7, 0.085)";
     ctx.fillRect(0, 0, W, H);
@@ -404,7 +446,7 @@
     var rot = t * 0.00014;
     /* static frame: bounded synchronous pass (reduced-motion users get one draw) */
     var steps = staticFrame ? 42 : 1;
-    var count = staticFrame ? Math.min(particles.length, 760) : particles.length;
+    var count = staticFrame ? Math.min(particles.length, 1200) : particles.length;
     for (var s = 0; s < steps; s++) {
       for (var i = 0; i < count; i++) {
         var p = particles[i];

@@ -91,11 +91,30 @@
   </div>
   {{ with hugo.Data.home.spotlight }}
   <div class="spotlight" data-reveal>
-    <h3 class="spotlight-title">{{ .title }}</h3>
-    <p class="spotlight-copy">{{ .copy }}</p>
-    <p class="spotlight-venue label">{{ .venue }}</p>
-    {{/* The link comes from the data/publications.yaml entry whose id matches, so it follows that entry from PDF to DOI. */}}
-    {{ range first 1 (where hugo.Data.publications "id" .pub) }}{{ with .url }}<p class="spotlight-link"><a class="btn-ghost label" href="{{ . | relURL }}" target="_blank" rel="noopener">{{ if strings.HasSuffix . ".pdf" }}read the accepted manuscript{{ else }}read the paper{{ end }} &rarr;</a></p>{{ end }}{{ end }}
+    <div class="spotlight-text">
+      <h3 class="spotlight-title">{{ .title }}</h3>
+      <p class="spotlight-copy">{{ .copy }}</p>
+      <p class="spotlight-venue label">{{ .venue }}</p>
+      {{/* The link comes from the data/publications.yaml entry whose id matches, so it follows that entry from PDF to DOI. */}}
+      {{ range first 1 (where hugo.Data.publications "id" .pub) }}{{ with .url }}<p class="spotlight-link"><a class="btn-ghost label" href="{{ . | relURL }}" target="_blank" rel="noopener">{{ if strings.HasSuffix . ".pdf" }}read the accepted manuscript{{ else }}read the paper{{ end }} &rarr;</a></p>{{ end }}{{ end }}
+    </div>
+    {{ with .figure }}
+    {{ $of := .of }}
+    <figure class="runs" data-runs>
+      <div class="runs-panels">
+        {{ range .panels }}
+        <div class="runs-panel{{ if eq .hits 0 }} is-clean{{ end }}">
+          <p class="runs-count"><span class="runs-n">{{ .hits }}</span><span class="runs-of label">of {{ $of }} runs</span></p>
+          <div class="runs-grid" role="img" aria-label="{{ .label }}: {{ .hits }} of {{ $of }} runs">
+            {{ $hits := .hits }}{{ range $i := seq $of }}<span class="run{{ if le $i $hits }} hit{{ end }}" style="--i:{{ $i }}"></span>{{ end }}
+          </div>
+          <p class="runs-label label">{{ .label }}</p>
+        </div>
+        {{ end }}
+      </div>
+      <figcaption class="runs-caption label">{{ .caption }}</figcaption>
+    </figure>
+    {{ end }}
   </div>
   {{ end }}
   {{ partial "publications.html" true }}
