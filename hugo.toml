@@ -26,6 +26,10 @@ theme = "blackrose"
     style = "monokai"
     lineNos = false
     guessSyntax = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 2
+    ordered = false
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true

@@ -49,6 +49,16 @@ spotlight:
     to protect. The paper finds three vulnerabilities in the agentic layer and
     pairs each with a mitigation; on the patched pipeline, the hostile scan
     drops from 52 of 100 runs to 0.
+  # The figure beside the copy: one dot per run, lit when the crafted alert
+  # made the agent scan the PLC. Numbers come from the paper.
+  figure:
+    caption: "Runs in which a crafted alert made the agent scan the PLC"
+    of: 100
+    panels:
+      - label: "Unpatched pipeline"
+        hits: 52
+      - label: "Patched pipeline"
+        hits: 0
 
 work:
   - kind: CVE
