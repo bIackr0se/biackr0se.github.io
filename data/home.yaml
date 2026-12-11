@@ -78,6 +78,6 @@ work:
     desc: Stateful adversarial campaign evaluation against ML-based intrusion detection in industrial automation. Published at IEEE ETFA 2026.
     url: "https://doi.org/10.1109/ETFA68377.2026.11724909"
   - kind: Tool
-    title: AutoMCP
-    desc: An MCP server for purple-team work in Elastic. It pulls security alerts, analyzes them, responds and runs counter-reconnaissance.
-    url: https://github.com/bIackr0se/AutoMCP
+    title: CoAnalyst
+    desc: A LangGraph analyst for OT/IT security alerts. It retrieves and analyzes alerts from Elastic, holds its standby verdicts for human review and runs gated counter-reconnaissance.
+    url: https://github.com/bIackr0se/CoAnalyst
