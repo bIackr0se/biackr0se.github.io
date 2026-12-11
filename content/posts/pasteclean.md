@@ -1,18 +1,18 @@
 ---
-title: "I Built a $7 App in 25 Lines of Bash"
+title: "I Built a $7 App in 21 Lines of Bash"
 date: 2026-04-11
 draft: false
-description: "Someone is selling a clipboard cleaner for terminal users. Here's the free version."
+description: "Someone sells a clipboard cleaner for terminal users. Here is a free version in one shell script."
 tags: ["tools", "macos", "terminal"]
 ---
 
 ## The problem
 
-You copy from the terminal. You paste into a doc, a tweet, a Slack message. It looks like garbage - trailing whitespace, phantom indentation, ANSI color codes rendered as `[0m` gibberish.
+Text copied from a terminal rarely pastes cleanly into a document, a post or a Slack message. Trailing spaces come along, the indentation of the prompt stays, and ANSI colour codes show up as `[0m` fragments.
 
-Someone built a macOS menu bar app that fixes this. $7.
+Someone built a macOS menu bar app that cleans this up, and it costs $7. However, the same cleanup fits in one shell script.
 
-## The fix
+## The script
 
 ```bash
 #!/bin/bash
@@ -26,10 +26,11 @@ cleaned=$(printf '%s' "$text" | \
   sed 's/[[:space:]]*$//' | \
   perl -0777 -pe 's/\n+\z/\n/')
 
-# Dedent: use most common indent level, only strip spaces
-indent=$(printf '%s' "$cleaned" | grep -v '^$' | sed 's/[^ 	].*//' | \
-  awk '{ print length }' | sort | uniq -c | sort -rn | head -1 | awk '{ print $2 }')
-if [ "${indent:-0}" -gt 0 ] 2>/dev/null; then
+# Dedent by the smallest indent; a first line at column 0 (a selection
+# that started mid-line) does not count. Only spaces are stripped.
+indent=$(printf '%s\n' "$cleaned" | grep -v '^$' | sed 's/[^ ].*//' | \
+  awk '{ n = length } NR == 1 && n == 0 { next } min == "" || n < min { min = n } END { print min + 0 }')
+if [ "$indent" -gt 0 ]; then
   cleaned=$(printf '%s' "$cleaned" | sed "s/^ \{1,$indent\}//")
 fi
 
@@ -37,32 +38,28 @@ printf '%s\n' "$cleaned" | pbcopy
 echo "Clipboard cleaned"
 ```
 
-Save it somewhere in your `$PATH`, `chmod +x` it.
+Save it in a folder on your `$PATH` and make it executable with `chmod +x pasteclean`.
 
 ## Usage
 
-Copy something from terminal. Run `pasteclean`. Paste clean.
-
-For a hotkey, create a macOS Shortcut with a "Run Shell Script" action pointing to the script, then bind it to `Cmd+Shift+V` or whatever you like.
+Copy something from the terminal, run `pasteclean`, then paste. For a hotkey, create a macOS Shortcut with a "Run Shell Script" action that calls the script, and bind it to a key such as `Cmd+Shift+V`.
 
 ## What it does
 
-- Strips ANSI escape codes (terminal colors/formatting)
-- Removes trailing whitespace per line
-- Removes trailing blank lines
-- Dedents common leading indentation while preserving relative indent
+- Strips ANSI escape codes, so terminal colours and bold text disappear.
+- Removes trailing whitespace from every line.
+- Removes blank lines at the end.
+- Removes the indentation that all lines share and keeps the indentation of nested lines.
 
-The dedent uses mode (most frequent indent) instead of minimum. This handles the common case where one line starts at column 0 but everything else is indented - it strips the indentation without eating content.
+The dedent measures the smallest indent among the copied lines. A selection often starts in the middle of a line, so its first line sits at column 0 while the rest keeps the prompt's indentation; for that reason, a first line at column 0 is left out of the count. Only leading spaces are counted and stripped; tabs stay as they are.
 
-## Before / After
-
-```
-Before:                            After:
-    def hello():$                  def hello():
-        print("world")  $             print("world")
-        return True   $                return True
-
+## Before and after
 
 ```
+Before (copied):                   After (pasted):
+    def hello():                   def hello():
+        print("world")                 print("world")
+        return True                    return True
+```
 
-25 lines. $0. Works forever.
+The copied block also carried trailing spaces and two blank lines at the end; both are gone after the cleanup. In short: 21 lines, no cost, and nothing to update.

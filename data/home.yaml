@@ -18,10 +18,10 @@ ticker:
 
 domains:
   - title: AI Red Teaming
-    copy: Adversarial ML and LLM-agent offense. Evasion, model extraction, data poisoning, prompt injection against agent pipelines, and breaking AI-agent infrastructure, proven against the ML that defends live industrial networks.
+    copy: Attacks on machine learning and LLM agents. Evasion, model extraction, data poisoning and prompt injection against agent pipelines, plus vulnerability research on AI-agent infrastructure, tested against the ML that defends industrial networks.
     tags: [adversarial-ml, llm-agents, evasion, prompt-injection, cve]
   - title: Security Engineering
-    copy: The build side of the same fight. ML-driven SIEM and IDS for critical infrastructure, OT/ICS protocol security across Modbus, CAN, and PROFINET, MITRE ATT&CK mapping, detection hardened against adaptive evasion, fixes disclosed upstream.
+    copy: The defensive side of the same work. ML-driven SIEM and intrusion detection for critical infrastructure, OT/ICS protocol security across Modbus, CAN and PROFINET, and MITRE ATT&CK mapping, with detection hardened against adaptive evasion and fixes sent upstream.
     tags: [siem, ids, ot-ics, att&ck, disclosure]
 
 # stats and spotlight mirror data/publications.yaml by hand; update together
@@ -42,25 +42,26 @@ spotlight:
   title: "When the Analyst Scans for the Attacker"
   venue: "SHIELD-AI @ ECML PKDD 2026 / Springer CCIS / to appear"
   copy: >-
-    SOC teams are wiring LLM agents into alert triage. This paper asks what the
-    adversary gains. The answer, on a deployed agentic analyst in an OT
-    network: expose one extra alert field to the model, and a crafted alert
-    steers the agent into scanning the live PLC it is meant to protect. Three
-    vulnerabilities in the agentic layer, one matched mitigation each, and the
-    hostile scan drops from 52 of 100 runs to 0 on the patched pipeline.
+    Security operations teams are adding LLM agents to alert triage, and this
+    paper asks what an attacker gains as a result. On a deployed agentic
+    analyst in an OT network, one extra alert field exposed to the model is
+    enough: a crafted alert then makes the agent scan the live PLC it is meant
+    to protect. The paper finds three vulnerabilities in the agentic layer and
+    pairs each with a mitigation; on the patched pipeline, the hostile scan
+    drops from 52 of 100 runs to 0.
 
 work:
   - kind: CVE
     title: "CVE-2026-59369: filter injection in Spring AI"
-    desc: In Spring AI's Typesense vector store, a crafted metadata filter value broke out of the application's tenant filter, and one user read and deleted other users' documents. Credited by Spring as an independent reporter. Fixed in 2.0.3.
+    desc: In the Typesense vector store of Spring AI, a crafted metadata filter value escaped the application's tenant filter, so one user could read and delete other users' documents. Spring credits me as an independent reporter, and 2.0.3 fixes it.
     url: "https://spring.io/security/cve-2026-59369"
   - kind: CVE
     title: "CVE-2026-91141: vsomeip memory exhaustion"
-    desc: My vsomeip 3.7.3 test measured a 512.3 MiB rise in process memory after an incomplete SOME/IP message. Published by CERT/CC as VU#128947. Fixed in 3.7.4.
+    desc: A 16-byte SOME/IP header made vsomeip 3.7.3 allocate 512 MiB before any payload arrived; my test measured a 512.3 MiB rise in process memory. CERT/CC published it as VU#128947, and 3.7.4 fixes it.
     url: posts/cve-2026-91141-vsomeip/
   - kind: CVE
     title: "CVE-2026-58196: SSRF in ToolHive"
-    desc: Host-side SSRF in an MCP runtime's auth discovery, reaching cloud instance metadata from outside the container sandbox the tool exists to enforce. Full writeup, fixed in v0.31.0.
+    desc: An SSRF in the auth discovery of an MCP runtime. Discovery runs on the host, so it reaches cloud instance metadata from outside the container sandbox the tool exists to enforce. Fixed in v0.31.0, with a full writeup.
     url: projects/toolhive-ssrf/
   - kind: Framework
     title: KEYSER
@@ -68,5 +69,5 @@ work:
     url: "https://doi.org/10.1109/ETFA68377.2026.11724909"
   - kind: Tool
     title: AutoMCP
-    desc: Elastic purple-team MCP server. Extracts security alerts, analyzes them, responds, and runs counter-reconnaissance.
+    desc: An MCP server for purple-team work in Elastic. It pulls security alerts, analyzes them, responds and runs counter-reconnaissance.
     url: https://github.com/bIackr0se/AutoMCP

@@ -5,7 +5,7 @@ description: "Jaafer Rahmani. Security engineer and PhD researcher. AI red teami
 
 ## whoami
 
-I am a PhD researcher in adversarial machine learning, and I work both sides of AI security: red-teaming ML models, LLM agents, and RAG pipelines, and engineering the ML-driven detection that defends enterprise and industrial networks against a moving target. Twelve peer-reviewed papers, three published CVEs, and a preference for attacks that reproduce.
+I am a PhD researcher in adversarial machine learning, and I work on both sides of AI security. On the attack side, I red-team ML models, LLM agents and RAG pipelines; on the defense side, I build the ML-driven detection that protects enterprise and industrial networks against attackers who adapt. So far this work has produced twelve peer-reviewed papers and three published CVEs; moreover, I prefer attacks that others can reproduce.
 
 ## current
 
@@ -28,7 +28,7 @@ I am a PhD researcher in adversarial machine learning, and I work both sides of 
 - **CVE-2026-91141**, vsomeip 3.7.3: a 16-byte SOME/IP header makes the receiver allocate 512 MiB. Fixed in 3.7.4. CERT/CC VU#128947. [Writeup](/posts/cve-2026-91141-vsomeip/)
 - **CVE-2026-58196**, ToolHive: host-side SSRF bypassing container isolation. Fixed in v0.31.0. Advisory GHSA-pr64-jmmf-jp54. [Writeup](/projects/toolhive-ssrf/)
 
-More reports are in vendor queues. They land here when they go public.
+More reports are with vendors, and each one appears here once it is public.
 
 ## certs & affiliations
 
@@ -38,11 +38,11 @@ Affiliations: OWASP member.
 
 ## publications
 
-Twelve peer-reviewed papers across IEEE, Springer, and MDPI venues (2025-2026), spanning SIEM frameworks for OT anomaly detection, MITRE-mapped attack emulation testbeds, public datasets for ML-based intrusion detection, PROFINET intrusion detection, agentic LLM security analysts and the prompt-injection attacks that subvert them, reinforcement-learning incident response for IT/OT, and adversarial campaign evaluation of ML-based IDS. Full list with venues and status on the [work page]({{< relref "/projects" >}}#papers).
+I have twelve peer-reviewed papers, published or accepted, in IEEE, Springer and MDPI venues from 2025 to 2026. In particular, they cover SIEM frameworks for OT anomaly detection, testbeds for MITRE-mapped attack emulation, public datasets for ML-based intrusion detection, PROFINET intrusion detection, agentic LLM security analysts and the prompt-injection attacks that subvert them, reinforcement-learning incident response for IT/OT, and adversarial campaign evaluation of ML-based intrusion detection. The [work page]({{< relref "/projects" >}}#papers) lists each paper with its venue and status.
 
 ## contact
 
 - Email: [jaafer.rahmani@owasp.org](mailto:jaafer.rahmani@owasp.org)
 - GitHub: [github.com/bIackr0se](https://github.com/bIackr0se)
 
-Email is the fastest path for vulnerability reports and research collaboration.
+Email is the fastest way to reach me about vulnerability reports and research collaboration.
