@@ -84,7 +84,8 @@
   /* ---- section index: mark the section being read --------------- */
   /* Chromium marks the link natively through scroll-target-group and
      :target-current; elsewhere the current section is the last heading
-     above the upper third of the screen (the first one before any). In
+     whose top lies within the upper third of the screen or above it (the
+     first one before any). In
      both cases aria-current mirrors the visual state, and it is synced on
      load, after scrolling (anchor jumps included) and on resize. */
   var toc = document.querySelector("[data-toc]");
@@ -102,7 +103,7 @@
       });
     };
     var computeCurrent = function () {
-      var line = window.innerHeight * 0.3, cur = 0;
+      var line = window.innerHeight / 3, cur = 0;
       tocHeads.forEach(function (h, i) {
         if (h && h.getBoundingClientRect().top <= line) cur = i;
       });
