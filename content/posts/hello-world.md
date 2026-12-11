@@ -17,10 +17,8 @@ $ ./blog --init
 [+] Blog online
 ```
 
-This is where I'll be posting about AI security research, adversarial machine learning, CTF writeups, and tools I build along the way.
+This is where I will post about AI security research, adversarial machine learning, CTF writeups and the tools I build along the way.
 
-I work at the intersection of offensive security and machine learning: breaking models to make them harder to break. Currently focused on adversarial robustness of intrusion detection systems and red teaming AI pipelines in industrial environments.
+I work where offensive security meets machine learning; in other words, I break models to make them harder to break. At the moment I focus on the adversarial robustness of intrusion detection systems and on red teaming AI pipelines in industrial environments.
 
-No disclosures or methodology deep-dives yet. For now, this is the staging ground.
-
-More to come.
+There are no disclosures or method write-ups here yet; however, they will follow.

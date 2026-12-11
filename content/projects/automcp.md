@@ -11,8 +11,8 @@ AutoMCP is an MCP server built on LangGraph that plugs LLM agents into an Elasti
 
 ## Why it exists
 
-Alert triage is the part of detection engineering that burns analysts out. The interesting question is how far an agent can go past summarizing an alert: pivoting on it, enriching it, and acting on it, while staying inside guardrails a SOC would accept.
+Alert triage is the part of detection engineering that wears analysts out. The open question is therefore how far an agent can go beyond summarizing an alert, for example by pivoting on it, enriching it and acting on it, while staying inside limits a security operations center (SOC) would accept.
 
 ## Where to get it
 
-Source and setup instructions on [GitHub](https://github.com/bIackr0se/AutoMCP).
+The source and setup instructions are on [GitHub](https://github.com/bIackr0se/AutoMCP).
