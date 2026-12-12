@@ -193,9 +193,10 @@ function size(){
  g2.setTransform(DPR,0,0,DPR,0,0);
  build();if(cur>=0)setScene(cur,true);
  /* with the loop stopped, the one redraw must land on the new layout, not ease toward it */
- if(cur>=0&&(RM||paused)){snapAll();requestAnimationFrame(frame)}
+ if(cur>=0&&(RM||paused)){snapAll();kick()}
 }
-var snapNext=false;
+var snapNext=false,rafId=0;
+function kick(){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(frame)}
 size();
 {const s=SC[0];P.x.set(s.x);P.y.set(s.y);P.z.set(s.z);P.c.set(s.c);P.s.set(s.s)}
 let rw=W,rh=H;new ResizeObserver(()=>{if(Math.abs(innerWidth-rw)>40||Math.abs(innerHeight-rh)>120||(innerWidth<760)!==narrow){rw=innerWidth;rh=innerHeight;size();pickScene()}}).observe(document.documentElement);
@@ -205,7 +206,7 @@ let mx=-1e4,my=-1e4,tmx=0,tmy=0,amx=0,amy=0,hov=null;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tmx=mx/W-.5;tmy=my/H-.5},{passive:true});
 addEventListener('pointerleave',()=>{mx=my=-1e4});
 const SX=new Float32Array(N),SY=new Float32Array(N);
-function burst(x,y,pow){for(let i=0;i<N;i++){const dx=SX[i]-x,dy=SY[i]-y,d=Math.hypot(dx,dy)+1;const f=pow*Math.exp(-d/260);P.ovx[i]+=dx/d*f;P.ovy[i]+=dy/d*f}}
+function burst(x,y,pow){if(RM||paused)return;for(let i=0;i<N;i++){const dx=SX[i]-x,dy=SY[i]-y,d=Math.hypot(dx,dy)+1;const f=pow*Math.exp(-d/260);P.ovx[i]+=dx/d*f;P.ovy[i]+=dy/d*f}}
 const pick=$('#pick');
 function choose(it){$('#pkm').textContent=it.m;$('#pkt').textContent=it.t;$('#pkx2').textContent=it.x||'';$('#pkx2').hidden=!it.x;const a=$('#pka');if(it.u){a.href=it.u;a.hidden=false}else a.hidden=true;pick.hidden=false}
 $('#pkx').addEventListener('click',()=>{pick.hidden=true});
@@ -230,7 +231,7 @@ function frame(now){
  const cy=Math.cos(ry),sy=Math.sin(ry),cxx=Math.cos(ax),sxx=Math.sin(ax);
  const S=Math.min(W*.3,H*.34)*lay.sc,OX=W*(.5+lay.ox),OY=H*(.5+lay.oy);
  if(sc.anim)sc.anim(t,T.x,T.y,T.z);
- const RR=flat?60:130,R2=RR*RR,wob=flat?.0015:.004;
+ const still=RM||paused||snapNow,RR=flat?60:130,R2=RR*RR,wob=still?0:flat?.0015:.004;
  for(let i=0;i<N;i++){
   if(!RM){const kk=P.k[i];
    P.vx[i]=P.vx[i]*.86+(T.x[i]-P.x[i])*kk;P.vy[i]=P.vy[i]*.86+(T.y[i]-P.y[i])*kk;P.vz[i]=P.vz[i]*.86+(T.z[i]-P.z[i])*kk;
@@ -239,7 +240,7 @@ function frame(now){
   const pr=project(P.x[i]+Math.sin(t*.7+i)*wob,P.y[i]+Math.cos(t*.6+i*1.3)*wob,P.z[i],cy,sy,cxx,sxx,S,OX,OY);
   let sx=pr[0],syy=pr[1];
   const dx=sx+P.ox[i]-mx,dy=syy+P.oy[i]-my,d2=dx*dx+dy*dy;
-  if(d2<R2&&!RM){const d=Math.sqrt(d2)+.1,f=(1-d/RR)*(flat?.7:2.2);P.ovx[i]+=dx/d*f;P.ovy[i]+=dy/d*f}
+  if(d2<R2&&!still){const d=Math.sqrt(d2)+.1,f=(1-d/RR)*(flat?.7:2.2);P.ovx[i]+=dx/d*f;P.ovy[i]+=dy/d*f}
   P.ovx[i]=P.ovx[i]*.88-P.ox[i]*.035;P.ovy[i]=P.ovy[i]*.88-P.oy[i]*.035;P.ox[i]+=P.ovx[i];P.oy[i]+=P.ovy[i];
   sx+=P.ox[i];syy+=P.oy[i];SX[i]=sx;SY[i]=syy;
   const b=i*6,depth=Math.max(.25,Math.min(1.6,pr[2])),glow=Math.min(1.6,1+Math.hypot(P.ox[i],P.oy[i])*.02),lum=.8*depth*glow;
@@ -283,13 +284,13 @@ function frame(now){
  }
  document.body.style.cursor=hov?'pointer':'';
  if(mx>-1e3&&!RM&&!hov){g2.strokeStyle='rgba(255,42,77,.55)';g2.lineWidth=1;g2.beginPath();g2.arc(mx,my,14+Math.sin(t*3)*2,0,TAU);g2.stroke()}
- if(!RM&&!paused)requestAnimationFrame(frame);
+ if(!RM&&!paused)rafId=requestAnimationFrame(frame);
 }
 
 /* ---------- scroll: which section owns the screen ---------- */
 const secs=[...document.querySelectorAll('section[data-s]')];
 function pickScene(){let best=0,bd=1e9;for(const s of secs){const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-H/2);if(d<bd){bd=d;best=+s.dataset.s}}
- if(best!==cur){setScene(best);sceneAt=performance.now();if(!RM&&!paused)labA=0;pick.hidden=true;if(RM||paused)requestAnimationFrame(frame)}}
+ if(best!==cur){setScene(best);sceneAt=performance.now();if(!RM&&!paused)labA=0;pick.hidden=true;if(RM||paused)kick()}}
 addEventListener('scroll',pickScene,{passive:true});
 setScene(0);
 
@@ -354,10 +355,10 @@ function showQ(i,type){qi=(i+QS.length)%QS.length;clearTimeout(qTimer);
 $('#qprev').addEventListener('click',()=>showQ(qi-1,false));
 $('#qnext').addEventListener('click',()=>showQ(qi+1,false));
 const mo=$('#mo');
-mo.addEventListener('click',()=>{paused=!paused;mo.textContent=paused?'Play motion':'Pause motion';mo.setAttribute('aria-pressed',paused);if(paused){clearTimeout(qTimer);snapAll();requestAnimationFrame(frame)}else{last=performance.now();requestAnimationFrame(frame);sched()}});
+mo.addEventListener('click',()=>{paused=!paused;mo.textContent=paused?'Play motion':'Pause motion';mo.setAttribute('aria-pressed',paused);if(paused){clearTimeout(qTimer);snapAll();kick()}else{last=performance.now();kick();sched()}});
 
 for(const el of document.querySelectorAll('[data-decode]'))io.observe(el);
 document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
 showQ(0,true);
-requestAnimationFrame(frame);
+kick();
 }
