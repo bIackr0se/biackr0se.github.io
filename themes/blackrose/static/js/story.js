@@ -222,7 +222,7 @@ function hit(sc,x,y){let best=null,bd=(sc.flat?26:30)**2;
  return best}
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
- const L=LAY[cur],sc=SC[cur],snapNow=snapNext,k=snapNow?1:1-Math.pow(.02,dt),flat=!!sc.flat;snapNext=false;
+ const L=LAY[cur],sc=SC[cur],snapNow=snapNext,k=snapNow?1:1-Math.pow(.02,dt),flat=!!sc.flat;snapNext=false;if(RM||paused||snapNow)labA=1;
  lay.ox+=((narrow?0:L.ox)-lay.ox)*k;lay.oy+=((narrow&&!flat?(cur===3?-.3:-.14):L.oy)-lay.oy)*k;lay.sc+=(L.sc-lay.sc)*k;lay.spin+=(L.spin-lay.spin)*k;
  amx+=(tmx-amx)*.05;amy+=(tmy-amy)*.05;
  if(flat){ay+=(Math.round(ay/TAU)*TAU-ay)*Math.min(1,k*1.5)}else ay+=lay.spin*dt*(RM?0:1);
