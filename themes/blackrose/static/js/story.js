@@ -182,7 +182,7 @@ function setScene(n,force){
  if(n===cur&&!force)return;cur=n;const s=SC[n];
  if(s.anim)s.anim(1.3,s.x,s.y,s.z);
  T.x.set(s.x);T.y.set(s.y);T.z.set(s.z);
- if(RM){P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(s.c);P.s.set(s.s)}
+ if(RM||paused){P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(s.c);P.s.set(s.s);snapNext=true}
 }
 function size(){
  DPR=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;narrow=W<760;
@@ -190,11 +190,13 @@ function size(){
  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.0235,.0157,.0275,1);gl.clear(gl.COLOR_BUFFER_BIT)}
  g2.setTransform(DPR,0,0,DPR,0,0);
  build();if(cur>=0)setScene(cur,true);
- if(cur>=0&&(RM||paused))requestAnimationFrame(frame);
+ /* with the loop stopped, the one redraw must land on the new layout, not ease toward it */
+ if(cur>=0&&(RM||paused)){const sc=SC[cur];P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(sc.c);P.s.set(sc.s);P.ox.fill(0);P.oy.fill(0);P.ovx.fill(0);P.ovy.fill(0);snapNext=true;requestAnimationFrame(frame)}
 }
+var snapNext=false;
 size();
 {const s=SC[0];P.x.set(s.x);P.y.set(s.y);P.z.set(s.z);P.c.set(s.c);P.s.set(s.s)}
-let rw=W,rh=H;new ResizeObserver(()=>{if(Math.abs(innerWidth-rw)>40||Math.abs(innerHeight-rh)>120){rw=innerWidth;rh=innerHeight;size()}}).observe(document.documentElement);
+let rw=W,rh=H;new ResizeObserver(()=>{if(Math.abs(innerWidth-rw)>40||Math.abs(innerHeight-rh)>120||(innerWidth<760)!==narrow){rw=innerWidth;rh=innerHeight;size();pickScene()}}).observe(document.documentElement);
 
 /* ---------- pointer ---------- */
 let mx=-1e4,my=-1e4,tmx=0,tmy=0,amx=0,amy=0,hov=null;
@@ -217,7 +219,7 @@ function hit(sc,x,y){let best=null,bd=(sc.flat?26:30)**2;
  return best}
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
- const L=LAY[cur],sc=SC[cur],k=1-Math.pow(.02,dt),flat=!!sc.flat;
+ const L=LAY[cur],sc=SC[cur],snapNow=snapNext,k=snapNow?1:1-Math.pow(.02,dt),flat=!!sc.flat;snapNext=false;
  lay.ox+=((narrow?0:L.ox)-lay.ox)*k;lay.oy+=((narrow&&!flat?(cur===3?-.3:-.14):L.oy)-lay.oy)*k;lay.sc+=(L.sc-lay.sc)*k;lay.spin+=(L.spin-lay.spin)*k;
  amx+=(tmx-amx)*.05;amy+=(tmy-amy)*.05;
  if(flat){ay+=(Math.round(ay/TAU)*TAU-ay)*k*1.5}else ay+=lay.spin*dt*(RM?0:1);
@@ -244,7 +246,7 @@ function frame(now){
  }
  if(gl){
   gl.useProgram(qprog);gl.bindBuffer(gl.ARRAY_BUFFER,qbuf);gl.enableVertexAttribArray(qloc.p);gl.vertexAttribPointer(qloc.p,2,gl.FLOAT,false,0,0);
-  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(qloc.a,RM?1:.26);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(qloc.p);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(qloc.a,RM||snapNow?1:.26);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(qloc.p);
   gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferSubData(gl.ARRAY_BUFFER,0,DATA);
   gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,2,gl.FLOAT,false,24,0);
   gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,24,8);
@@ -267,7 +269,7 @@ function frame(now){
  if(sc.labels.length&&labA>.01&&!(narrow&&cur===3)){
   for(const l of sc.labels){const p=project(l.x,l.y,l.z,cy,sy,cxx,sxx,S,OX,OY);g2.font=`500 ${l.sm?12.5:13.5}px Archivo, system-ui, sans-serif`;g2.textAlign=l.a||'center';g2.fillStyle=`rgba(236,231,222,${.85*labA*Math.min(1,p[2])})`;g2.fillText(l.t,p[0],p[1])}
  }
- labA=RM?1:labA+((settled?1:0)-labA)*.06;
+ labA=RM||paused?1:labA+((settled?1:0)-labA)*.06;
  // hover: find the nearest item cluster and name it
  hov=(sc.pick&&settled&&mx>-1e3)?hit(sc,mx,my):null;
  {
@@ -285,7 +287,7 @@ function frame(now){
 /* ---------- scroll: which section owns the screen ---------- */
 const secs=[...document.querySelectorAll('section[data-s]')];
 function pickScene(){let best=0,bd=1e9;for(const s of secs){const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-H/2);if(d<bd){bd=d;best=+s.dataset.s}}
- if(best!==cur){setScene(best);sceneAt=performance.now();if(!RM)labA=0;pick.hidden=true;if(RM||paused)requestAnimationFrame(frame)}}
+ if(best!==cur){setScene(best);sceneAt=performance.now();if(!RM&&!paused)labA=0;pick.hidden=true;if(RM||paused)requestAnimationFrame(frame)}}
 addEventListener('scroll',pickScene,{passive:true});
 setScene(0);
 
