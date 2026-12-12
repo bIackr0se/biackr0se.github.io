@@ -242,6 +242,8 @@ img { max-width: 100%; display: block; }
   text-shadow: var(--hero-scrim);
 }
 .hero-sub em { color: var(--rose); font-style: normal; }
+.hero-story { margin-top: clamp(1.4rem, 4vh, 2.4rem); }
+.hero-story .btn-ghost { background: rgba(6, 4, 7, 0.55); text-shadow: var(--hero-scrim); }
 .hero-cue {
   position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
   z-index: 2; color: var(--faint);
