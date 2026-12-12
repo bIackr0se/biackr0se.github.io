@@ -317,6 +317,8 @@
         if (!el) return;
         el.style.opacity = front;
         el.style.transform = "translate3d(0," + (-e * 60).toFixed(1) + "px,0)";
+        /* once faded out it must not take clicks or keyboard focus */
+        el.style.visibility = front < 0.02 ? "hidden" : "";
       });
       if (heroRefs.boot) heroRefs.boot.style.opacity = front;
       if (heroRefs.cue) heroRefs.cue.style.opacity = (1 - ramp(p, 0.02, 0.1)).toFixed(3);
