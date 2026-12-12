@@ -182,8 +182,10 @@ function setScene(n,force){
  if(n===cur&&!force)return;cur=n;const s=SC[n];
  if(s.anim)s.anim(1.3,s.x,s.y,s.z);
  T.x.set(s.x);T.y.set(s.y);T.z.set(s.z);
- if(RM||paused){P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(s.c);P.s.set(s.s);snapNext=true}
+ if(RM||paused)snapAll();
 }
+/* with the loop stopped, the next frame must show the finished layout, not one step of the transition */
+function snapAll(){const s=SC[cur];P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(s.c);P.s.set(s.s);for(const a of[P.vx,P.vy,P.vz,P.ox,P.oy,P.ovx,P.ovy])a.fill(0);snapNext=true}
 function size(){
  DPR=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;narrow=W<760;
  for(const c of[cv,fx]){c.width=W*DPR|0;c.height=H*DPR|0}
@@ -191,7 +193,7 @@ function size(){
  g2.setTransform(DPR,0,0,DPR,0,0);
  build();if(cur>=0)setScene(cur,true);
  /* with the loop stopped, the one redraw must land on the new layout, not ease toward it */
- if(cur>=0&&(RM||paused)){const sc=SC[cur];P.x.set(T.x);P.y.set(T.y);P.z.set(T.z);P.c.set(sc.c);P.s.set(sc.s);P.ox.fill(0);P.oy.fill(0);P.ovx.fill(0);P.ovy.fill(0);snapNext=true;requestAnimationFrame(frame)}
+ if(cur>=0&&(RM||paused)){snapAll();requestAnimationFrame(frame)}
 }
 var snapNext=false;
 size();
@@ -222,8 +224,8 @@ function frame(now){
  const L=LAY[cur],sc=SC[cur],snapNow=snapNext,k=snapNow?1:1-Math.pow(.02,dt),flat=!!sc.flat;snapNext=false;
  lay.ox+=((narrow?0:L.ox)-lay.ox)*k;lay.oy+=((narrow&&!flat?(cur===3?-.3:-.14):L.oy)-lay.oy)*k;lay.sc+=(L.sc-lay.sc)*k;lay.spin+=(L.spin-lay.spin)*k;
  amx+=(tmx-amx)*.05;amy+=(tmy-amy)*.05;
- if(flat){ay+=(Math.round(ay/TAU)*TAU-ay)*k*1.5}else ay+=lay.spin*dt*(RM?0:1);
- const tilt=flat?0:(sc.tilt||.12)+amy*.5;ax+=(tilt-ax)*(flat?k*1.5:.05);
+ if(flat){ay+=(Math.round(ay/TAU)*TAU-ay)*Math.min(1,k*1.5)}else ay+=lay.spin*dt*(RM?0:1);
+ const tilt=flat?0:(sc.tilt||.12)+amy*.5;ax+=(tilt-ax)*(snapNow?1:flat?Math.min(1,k*1.5):.05);
  const ry=ay+(flat?0:amx*.9);
  const cy=Math.cos(ry),sy=Math.sin(ry),cxx=Math.cos(ax),sxx=Math.sin(ax);
  const S=Math.min(W*.3,H*.34)*lay.sc,OX=W*(.5+lay.ox),OY=H*(.5+lay.oy);
@@ -352,7 +354,7 @@ function showQ(i,type){qi=(i+QS.length)%QS.length;clearTimeout(qTimer);
 $('#qprev').addEventListener('click',()=>showQ(qi-1,false));
 $('#qnext').addEventListener('click',()=>showQ(qi+1,false));
 const mo=$('#mo');
-mo.addEventListener('click',()=>{paused=!paused;mo.textContent=paused?'Play motion':'Pause motion';mo.setAttribute('aria-pressed',paused);if(paused)clearTimeout(qTimer);else{last=performance.now();requestAnimationFrame(frame);sched()}});
+mo.addEventListener('click',()=>{paused=!paused;mo.textContent=paused?'Play motion':'Pause motion';mo.setAttribute('aria-pressed',paused);if(paused){clearTimeout(qTimer);snapAll();requestAnimationFrame(frame)}else{last=performance.now();requestAnimationFrame(frame);sched()}});
 
 for(const el of document.querySelectorAll('[data-decode]'))io.observe(el);
 document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
