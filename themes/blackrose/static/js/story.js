@@ -42,16 +42,18 @@ const FL=()=>{const S=Math.min(W*.3,H*.34);return{S,X:px=>(px-W/2)/S,Y:py=>(py-H
 /* ---------- scene: the wall of titles ---------- */
 function wall(bright){
  const o=mk(),f=FL(),n=ITEMS.length;
- const top=H*.1,bot=narrow?H*.52:H*.64,lx=W*.04,rx=W*.96;
- const ar=(rx-lx)/(bot-top);const cols=Math.max(5,Math.round(Math.sqrt(n*ar*.9)));const rows=Math.ceil(n/cols);
- const cw=(rx-lx)/cols,ch=(bot-top)/rows;
- ITEMS.forEach((it,i)=>{
-  const cx=lx+(i%cols)*cw,cy=top+Math.floor(i/cols)*ch;it.card=[cx,cy,cw,ch];
+ const lx=W*.04,rx=W*.96,grid=[];
+ /* on a phone, the vulnerabilities and papers get title cards in three columns, and the pull requests a block field below */
+ if(narrow){const big=ITEMS.filter(it=>it.k!=='pr'),small=ITEMS.filter(it=>it.k==='pr');grid.push([big,H*.09,H*.34,3],[small,H*.36,H*.54,10])}
+ else{const top=H*.1,bot=H*.64,ar=(rx-lx)/(bot-top);grid.push([ITEMS,top,bot,Math.max(5,Math.round(Math.sqrt(n*ar*.9)))])}
+ for(const[list,top,bot,cols]of grid){const rows=Math.ceil(list.length/cols),cw=(rx-lx)/cols,ch=(bot-top)/rows;
+ list.forEach((it,j)=>{const i=it.i;
+  const cx=lx+(j%cols)*cw,cy=top+Math.floor(j/cols)*ch;it.card=[cx,cy,cw,ch];
   const per=Math.max(4,Math.floor(cw*.78/3.6)),L=Math.ceil(it.n/per),dy=Math.min(5,ch*.42/L);
   seed=500+i;
   for(let k=0;k<it.n;k++){const px=cx+cw*.1+(k%per)*3.6+R(-.4,.4),py=cy+ch*.48+Math.floor(k/per)*dy;
    put(o,it.s+k,f.X(px),f.Y(py),0,mix(C.faint,COL[it.k],bright),bright>.5?.55:.4)}
- });
+ })}
  seed=9;for(let i=D0;i<N;i++){put(o,i,f.X(R(0,W)),f.Y(R(0,H)),R(-.3,.3),sc3(C.faint,bright>.5?.6:1),.35)}
  o.flat=1;o.titles=bright>.5;o.pick=bright>.5;return o;
 }
@@ -188,6 +190,7 @@ function size(){
  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.0235,.0157,.0275,1);gl.clear(gl.COLOR_BUFFER_BIT)}
  g2.setTransform(DPR,0,0,DPR,0,0);
  build();if(cur>=0)setScene(cur,true);
+ if(cur>=0&&(RM||paused))requestAnimationFrame(frame);
 }
 size();
 {const s=SC[0];P.x.set(s.x);P.y.set(s.y);P.z.set(s.z);P.c.set(s.c);P.s.set(s.s)}
@@ -313,13 +316,14 @@ const CMD={
  exit:()=>['There is no exit. Scroll up.']
 };
 CMD.hack=CMD.nmap;CMD['?']=CMD.help;
-let qT=0;
-function line(x,cls,step){const now=performance.now();qT=Math.max(now,qT)+(RM?0:step);setTimeout(()=>{const d=document.createElement('div');if(cls)d.className=cls;
+let qT=0;const qTimers=new Set();
+function line(x,cls,step){const now=performance.now();qT=Math.max(now,qT)+(RM?0:step);const id=setTimeout(()=>{qTimers.delete(id);const d=document.createElement('div');if(cls)d.className=cls;
  if(typeof x==='string')d.textContent=x;else if(x.h){const a=document.createElement('a');a.href=x.h;a.textContent=x.t;d.append(a)}else{d.textContent=x.t;if(x.e)d.className='e'}
- out.append(d);out.scrollTop=out.scrollHeight},qT-now)}
+ out.append(d);out.scrollTop=out.scrollHeight},qT-now);qTimers.add(id)}
 const hist=[];let hi=0;
-function run(raw){const v=raw.trim();if(!v)return;hist.push(v);hi=hist.length;line(v,'c',0);
- const w=v.toLowerCase().split(/\s+/)[0];if(w==='clear'){out.textContent='';return}
+function run(raw){const v=raw.trim();if(!v)return;hist.push(v);hi=hist.length;
+ const w=v.toLowerCase().split(/\s+/)[0];if(w==='clear'){qTimers.forEach(clearTimeout);qTimers.clear();qT=0;out.textContent='';return}
+ line(v,'c',0);
  const f=CMD[w];(f?f():[{t:`command not found: ${v.slice(0,40)}. Type help.`,e:1}]).forEach(x=>line(x,'',45))}
 $('#tf').addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
 inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault()}});
