@@ -47,6 +47,10 @@ theme = "blackrose"
     name = "about"
     pageRef = "/about"
     weight = 3
+  [[menu.main]]
+    name = "story"
+    pageRef = "/story"
+    weight = 4
 
 [outputs]
   home = ["HTML", "RSS"]

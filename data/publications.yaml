@@ -1,10 +1,13 @@
 # Accepted or published only. Under-review work stays off the site until it lands.
 # When an entry is added or changes status, also update: the stats block and
 # spotlight in data/home.yaml, and the paper counts in content/about.md
-# (whoami paragraph + publications section).
+# (whoami paragraph + publications section). year and short (the venue's short
+# name) feed the paper chart on /story/.
 - id: shield-ai  # the home spotlight links through this id
   title: "When the Analyst Scans for the Attacker: Subverting Agentic LLM Security Operations in OT Networks"
   venue: "SHIELD-AI @ ECML PKDD 2026, Springer CCIS"
+  year: 2026
+  short: "SHIELD-AI"
   status: "to appear"
   note: "accepted manuscript (PDF)"
   # Self-archived under the Springer licence clause for the author's own website.
@@ -13,47 +16,69 @@
   url: "/papers/rahmani-shield-ai-2026-accepted.pdf"
 - title: "KEYSER: Stateful Adversarial Campaign Evaluation of ML-Based Intrusion Detection in Industrial Automation"
   venue: "IEEE ETFA 2026"
+  year: 2026
+  short: "ETFA"
   status: "published"
   url: "https://doi.org/10.1109/ETFA68377.2026.11724909"
 - title: "Adversarial Robustness Evaluation of a Multi-Layer OT Intrusion Detection System via Automated C2 Red Teaming"
   venue: "IEEE ETFA 2026"
+  year: 2026
+  short: "ETFA"
   status: "published"
   url: "https://doi.org/10.1109/ETFA68377.2026.11725122"
 - title: "Agentic Incident Response in IT/OT Critical Infrastructure: Reinforcement Learning and Cross-Domain Generalization"
   venue: "CCSS 2026"
+  year: 2026
+  short: "CCSS"
   status: "to appear"
   note: "co-author"
 - title: "Characterizing Domain Shift in PROFINET Intrusion Detection: A Multi-Site Ground-Truth Evaluation"
   venue: "IEEE WFCS 2026"
+  year: 2026
+  short: "WFCS"
   status: "published"
   url: "https://doi.org/10.1109/WFCS67029.2026.11511604"
 - title: "CoAnalyst: An Agentic, LLM-Based Cybersecurity Analyst for Industrial Control Systems"
   venue: "IEEE WFCS 2026"
+  year: 2026
+  short: "WFCS"
   status: "published"
   note: "co-author"
   url: "https://doi.org/10.1109/WFCS67029.2026.11511585"
 - title: "An Integrated Testbed for MITRE-Mapped Attack Emulation in Industrial Control Networks"
   venue: "MDPI Sensors, 2026"
+  year: 2026
+  short: "Sensors"
   status: "published"
   url: "https://doi.org/10.3390/s26113514"
 - title: "An Operational Hybrid SIEM Framework for OT Anomaly Detection"
   venue: "MDPI Sensors, 2026"
+  year: 2026
+  short: "Sensors"
   status: "published"
   url: "https://doi.org/10.3390/s26103155"
 - title: "A SIEM-Based Framework for Multi-Layer Data Collection and Anomaly Detection in OT Networks"
   venue: "IEEE IDAACS 2025"
+  year: 2025
+  short: "IDAACS"
   status: "published"
   url: "https://doi.org/10.1109/IDAACS68557.2025.11322203"
 - title: "A Testbed for Cyber Attack Emulation and AI-Driven Anomaly Detection in Industrial IoT and OT Networks"
   venue: "IEEE IDAACS 2025"
+  year: 2025
+  short: "IDAACS"
   status: "published"
   url: "https://doi.org/10.1109/IDAACS68557.2025.11322367"
 - title: "A Comprehensive Review of Public Datasets for Machine Learning-Based Intrusion Detection in IoT and OT Networks"
   venue: "IEEE IDAACS 2025"
+  year: 2025
+  short: "IDAACS"
   status: "published"
   note: "co-author"
   url: "https://doi.org/10.1109/IDAACS68557.2025.11321996"
 - title: "Mapping the MITRE ATT&CK Framework to Modbus Cyber Attacks in Industrial OT Networks"
   venue: "IEEE ICEST 2025"
+  year: 2025
+  short: "ICEST"
   status: "published"
   url: "https://doi.org/10.1109/ICEST66328.2025.11098426"

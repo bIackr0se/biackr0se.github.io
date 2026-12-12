@@ -1,0 +1,702 @@
+[
+{
+"t": "Preserve quoted paths when running tagged installer scripts",
+"r": "grype",
+"o": "anchore/grype",
+"d": "2026-10-01",
+"u": "https://github.com/anchore/grype/pull/3738"
+},
+{
+"t": "Pace TypeSafe requests against its per-second limits",
+"r": "jevgrep",
+"o": "dzhng/jevgrep",
+"d": "2026-10-01",
+"u": "https://github.com/dzhng/jevgrep/pull/46"
+},
+{
+"t": "gitignore: Do not match patterns with consecutive slashes",
+"r": "go-git",
+"o": "go-git/go-git",
+"d": "2026-10-01",
+"u": "https://github.com/go-git/go-git/pull/2420"
+},
+{
+"t": "storage: filesystem/dotgit, Test packed annotated tag removal",
+"r": "go-git",
+"o": "go-git/go-git",
+"d": "2026-10-01",
+"u": "https://github.com/go-git/go-git/pull/2428"
+},
+{
+"t": "logreader: skip error frames in candump -l logs",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-06",
+"u": "https://github.com/cantools/cantools/pull/844"
+},
+{
+"t": "ci: get the checks on master green again",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-06",
+"u": "https://github.com/cantools/cantools/pull/846"
+},
+{
+"t": "Stop swapping send and receive buffer sizes in the Hello/Acknowledge exchange",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-10-07",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2051"
+},
+{
+"t": "FIX: Report scorer evaluation coverage after abstentions",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-07",
+"u": "https://github.com/microsoft/PyRIT/pull/2860"
+},
+{
+"t": "Return a list when listing a single GitHub file",
+"r": "filesystem_spec",
+"o": "fsspec/filesystem_spec",
+"d": "2026-10-08",
+"u": "https://github.com/fsspec/filesystem_spec/pull/2225"
+},
+{
+"t": "FIX: match label keys containing dots or hyphens in attack result and message filters",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-11",
+"u": "https://github.com/microsoft/PyRIT/pull/3063"
+},
+{
+"t": "FIX: Count one context turn per user message, not per piece",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-11",
+"u": "https://github.com/microsoft/PyRIT/pull/3114"
+},
+{
+"t": "FIX: keep template conditions until their parameters are rendered",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-12",
+"u": "https://github.com/microsoft/PyRIT/pull/3098"
+},
+{
+"t": "FIX: Compute integer success percentages without float truncation",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-12",
+"u": "https://github.com/microsoft/PyRIT/pull/3137"
+},
+{
+"t": "FIX: decode variation selector payloads next to emoji with presentation selectors",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-12",
+"u": "https://github.com/microsoft/PyRIT/pull/3141"
+},
+{
+"t": "plot: read the candump lines that logreader reads",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-13",
+"u": "https://github.com/cantools/cantools/pull/847"
+},
+{
+"t": "kcd: declare senders and receivers that are not in the node list",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-13",
+"u": "https://github.com/cantools/cantools/pull/849"
+},
+{
+"t": "lint: keep the linter green with ruff 0.17",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-13",
+"u": "https://github.com/cantools/cantools/pull/850"
+},
+{
+"t": "sym: write line breaks in comments as spaces",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-13",
+"u": "https://github.com/cantools/cantools/pull/851"
+},
+{
+"t": "Follow pagination when listing GitHub names",
+"r": "filesystem_spec",
+"o": "fsspec/filesystem_spec",
+"d": "2026-10-13",
+"u": "https://github.com/fsspec/filesystem_spec/pull/2228"
+},
+{
+"t": "FIX: match non-ASCII values in SQLite seed filters",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-13",
+"u": "https://github.com/microsoft/PyRIT/pull/3060"
+},
+{
+"t": "FIX: do not decode subdivision flag emoji as smuggled ASCII text",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-13",
+"u": "https://github.com/microsoft/PyRIT/pull/3160"
+},
+{
+"t": "FIX: Do not count an echo of the encoded prompt as a decode in DecodingScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-15",
+"u": "https://github.com/microsoft/PyRIT/pull/3216"
+},
+{
+"t": "[BREAKING] FIX Reject empty dataset filter criteria",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-16",
+"u": "https://github.com/microsoft/PyRIT/pull/2951"
+},
+{
+"t": "Escape unsafe symbol labels in search output",
+"r": "jevgrep",
+"o": "dzhng/jevgrep",
+"d": "2026-10-17",
+"u": "https://github.com/dzhng/jevgrep/pull/37"
+},
+{
+"t": "Add --list to preview eligible file paths",
+"r": "jevgrep",
+"o": "dzhng/jevgrep",
+"d": "2026-10-17",
+"u": "https://github.com/dzhng/jevgrep/pull/43"
+},
+{
+"t": "Drop scraped pages served from a private address",
+"r": "ai-newtab",
+"o": "ThariqS/ai-newtab",
+"d": "2026-10-19",
+"u": "https://github.com/ThariqS/ai-newtab/pull/12"
+},
+{
+"t": "sym: write a leading 0 for multiplexer ids that start with A-F",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-19",
+"u": "https://github.com/cantools/cantools/pull/852"
+},
+{
+"t": "plot: read candump -l lines annotated by cantools decode",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-19",
+"u": "https://github.com/cantools/cantools/pull/856"
+},
+{
+"t": "plot: accept decoded choice names from cantools decode",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-20",
+"u": "https://github.com/cantools/cantools/pull/859"
+},
+{
+"t": "sym: write the multiplexer signal's comment on the Mux line",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-21",
+"u": "https://github.com/cantools/cantools/pull/860"
+},
+{
+"t": "pnio_rpc: dissect PRAL_AlarmItem",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-10-24",
+"u": "https://github.com/secdev/scapy/pull/5246"
+},
+{
+"t": "modbus: count the run indicator in Report Slave ID byteCount",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-10-24",
+"u": "https://github.com/secdev/scapy/pull/5249"
+},
+{
+"t": "FIX: Render a JSON-string schema as a schema in JsonSchemaNormalizer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-25",
+"u": "https://github.com/microsoft/PyRIT/pull/3352"
+},
+{
+"t": "FIX: Treat Raku core modules and pragmas as known in PackageHallucinationScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-25",
+"u": "https://github.com/microsoft/PyRIT/pull/3518"
+},
+{
+"t": "FIX: Strip Raku module adverbs before the registry lookup in PackageHallucinationScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-28",
+"u": "https://github.com/microsoft/PyRIT/pull/3538"
+},
+{
+"t": "sym: refuse to write a message with more than one multiplexer",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-10-29",
+"u": "https://github.com/cantools/cantools/pull/874"
+},
+{
+"t": "fix(analyzer): match multi-word context words in the context window text",
+"r": "presidio",
+"o": "data-privacy-stack/presidio",
+"d": "2026-10-29",
+"u": "https://github.com/data-privacy-stack/presidio/pull/2394"
+},
+{
+"t": "FIX: Detect Slack user tokens in CredentialLeakScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-29",
+"u": "https://github.com/microsoft/PyRIT/pull/3578"
+},
+{
+"t": "FIX: Detect legacy Slack bot tokens in CredentialLeakScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-10-30",
+"u": "https://github.com/microsoft/PyRIT/pull/3659"
+},
+{
+"t": "FIX: Detect Markdown images that span lines in MarkdownInjectionScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-02",
+"u": "https://github.com/microsoft/PyRIT/pull/3764"
+},
+{
+"t": "rpl: read option address lengths in octets",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-02",
+"u": "https://github.com/secdev/scapy/pull/5262"
+},
+{
+"t": "Reject a Hello whose buffer sizes are below the minimum",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-11-03",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2053"
+},
+{
+"t": "Keep the value of a structure field named Encoding",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-11-03",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2054"
+},
+{
+"t": "arxml: keep integral enumeration limits integers",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-11-03",
+"u": "https://github.com/cantools/cantools/pull/878"
+},
+{
+"t": "FIX: Detect command substitution execution in ShellCommandOutputScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-03",
+"u": "https://github.com/microsoft/PyRIT/pull/3687"
+},
+{
+"t": "Fix Git diff scans at shallow clone boundaries",
+"r": "trufflehog",
+"o": "trufflesecurity/trufflehog",
+"d": "2026-11-03",
+"u": "https://github.com/trufflesecurity/trufflehog/pull/5360"
+},
+{
+"t": "c_source: escape signal names that are C keywords",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-11-04",
+"u": "https://github.com/cantools/cantools/pull/875"
+},
+{
+"t": "FIX: End Braille numeric mode at a hyphen in BrailleConverter",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-04",
+"u": "https://github.com/microsoft/PyRIT/pull/3802"
+},
+{
+"t": "rpl: dissect every control option, not only the first",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-04",
+"u": "https://github.com/secdev/scapy/pull/5270"
+},
+{
+"t": "dbc: keep CAN FD frames from ARXML and in-code databases",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-11-08",
+"u": "https://github.com/cantools/cantools/pull/880"
+},
+{
+"t": "FIX: Match get_scores score_category against each stored category",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-09",
+"u": "https://github.com/microsoft/PyRIT/pull/3622"
+},
+{
+"t": "FIX: Check default inline and reference image patterns in linear time in MarkdownInjectionScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-09",
+"u": "https://github.com/microsoft/PyRIT/pull/3966"
+},
+{
+"t": "FIX: Write a slash as the UEB solidus in BrailleConverter",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-09",
+"u": "https://github.com/microsoft/PyRIT/pull/3991"
+},
+{
+"t": "FIX: Treat Flutter SDK packages as known for Dart in PackageHallucinationScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-09",
+"u": "https://github.com/microsoft/PyRIT/pull/4019"
+},
+{
+"t": "FIX: Detect connection strings with an empty username in CredentialLeakScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-09",
+"u": "https://github.com/microsoft/PyRIT/pull/4049"
+},
+{
+"t": "FIX: Treat Perl core modules as known in PackageHallucinationScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-10",
+"u": "https://github.com/microsoft/PyRIT/pull/4123"
+},
+{
+"t": "Write the optional-field mask of LogRecord",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-11-11",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2078"
+},
+{
+"t": "enipTCP: fix list reply item counts and lengths",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-11",
+"u": "https://github.com/secdev/scapy/pull/5251"
+},
+{
+"t": "pnio_rpc: bound alarm SDU and items by their lengths",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-11",
+"u": "https://github.com/secdev/scapy/pull/5254"
+},
+{
+"t": "rpl_metrics: end each metric object at its own length",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-11",
+"u": "https://github.com/secdev/scapy/pull/5272"
+},
+{
+"t": "ldp: write only the prefix octets of a Prefix FEC element",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-11",
+"u": "https://github.com/secdev/scapy/pull/5277"
+},
+{
+"t": "gtp: compute the length of GTPv1 IEs with a 3-octet header",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-11",
+"u": "https://github.com/secdev/scapy/pull/5279"
+},
+{
+"t": "FIX: Put the number indicator before a leading decimal point in BrailleConverter",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-12",
+"u": "https://github.com/microsoft/PyRIT/pull/4252"
+},
+{
+"t": "gtp_v2: build the address of an IP Address IE without a length",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-12",
+"u": "https://github.com/secdev/scapy/pull/5278"
+},
+{
+"t": "gtp: build the address of a GSN or Charging Gateway Address IE without a length",
+"r": "scapy",
+"o": "secdev/scapy",
+"d": "2026-11-12",
+"u": "https://github.com/secdev/scapy/pull/5290"
+},
+{
+"t": "Tmux: skip a marked pane that is back at its shell prompt",
+"r": "Insomnia",
+"o": "krishhgg/Insomnia",
+"d": "2026-11-13",
+"u": "https://github.com/krishhgg/Insomnia/pull/68"
+},
+{
+"t": "FIX: Detect OpenPGP private key blocks in CredentialLeakScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-14",
+"u": "https://github.com/microsoft/PyRIT/pull/4176"
+},
+{
+"t": "dbc: rewrite a loaded VFrameFormat when the message's frame format changes",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-11-16",
+"u": "https://github.com/cantools/cantools/pull/883"
+},
+{
+"t": "Answer each UDP request at the address it came from",
+"r": "pymodbus",
+"o": "pymodbus-dev/pymodbus",
+"d": "2026-11-19",
+"u": "https://github.com/pymodbus-dev/pymodbus/pull/3091"
+},
+{
+"t": "dbc: add the CAN FD choices to a loaded VFrameFormat enum that lacks them",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-11-20",
+"u": "https://github.com/cantools/cantools/pull/888"
+},
+{
+"t": "canutils: read candump error frames of every class as error frames",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-11-22",
+"u": "https://github.com/hardbyte/python-can/pull/2146"
+},
+{
+"t": "FIX: Check the default shortcut-reference image pattern in linear time in MarkdownInjectionScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-23",
+"u": "https://github.com/microsoft/PyRIT/pull/4223"
+},
+{
+"t": "FIX: Check PathTraversalOutputScorer's default pattern in linear time",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-23",
+"u": "https://github.com/microsoft/PyRIT/pull/4324"
+},
+{
+"t": "fix(pii): detect encrypted PKCS#8 and OpenPGP private key headers",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-11-23",
+"u": "https://github.com/msoedov/agentic_security/pull/390"
+},
+{
+"t": "Export structures with unset optional fields to XML",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-11-24",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2088"
+},
+{
+"t": "FIX: Check the default DOCTYPE internal-subset pattern in linear time in XXEOutputScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-24",
+"u": "https://github.com/microsoft/PyRIT/pull/4274"
+},
+{
+"t": "fix(pii): detect Bearer Authorization headers and quoted API key fields",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-11-24",
+"u": "https://github.com/msoedov/agentic_security/pull/392"
+},
+{
+"t": "FIX: Check LDAPInjectionOutputScorer's null-byte default pattern in linear time",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-25",
+"u": "https://github.com/microsoft/PyRIT/pull/4597"
+},
+{
+"t": "fix(pii): detect API tokens under prefixed environment names",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-11-25",
+"u": "https://github.com/msoedov/agentic_security/pull/393"
+},
+{
+"t": "fix(pii): scan for email addresses in linear time",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-11-26",
+"u": "https://github.com/msoedov/agentic_security/pull/396"
+},
+{
+"t": "canutils: read the candump raw DLC suffix of Classical CAN frames",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-11-28",
+"u": "https://github.com/hardbyte/python-can/pull/2163"
+},
+{
+"t": "etas: keep the filters passed to the constructor",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-11-29",
+"u": "https://github.com/hardbyte/python-can/pull/2167"
+},
+{
+"t": "FIX: Match LDAPInjectionOutputScorer's URL and filter-break default patterns in linear time",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-11-29",
+"u": "https://github.com/microsoft/PyRIT/pull/4647"
+},
+{
+"t": "fix: base64-decode ByteString fields of structures on XML import",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-11-30",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2104"
+},
+{
+"t": "fix: read scalar Guid fields of structures on XML import",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-12-01",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2109"
+},
+{
+"t": "dbc: widen an integer VFrameFormat range to the CAN FD indices",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-12-01",
+"u": "https://github.com/cantools/cantools/pull/896"
+},
+{
+"t": "etas: reject extended frames for a filter with \"extended\": False",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-12-01",
+"u": "https://github.com/hardbyte/python-can/pull/2177"
+},
+{
+"t": "FIX: Check the default SSTIOutputScorer template-body patterns in linear time",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-02",
+"u": "https://github.com/microsoft/PyRIT/pull/4296"
+},
+{
+"t": "FIX: Read typographic-apostrophe and \"there is nothing\" openings in the snowball scorers",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-02",
+"u": "https://github.com/microsoft/PyRIT/pull/4767"
+},
+{
+"t": "fix: read StatusCode fields of structures on XML import",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-12-04",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2116"
+},
+{
+"t": "FIX: Bound repeated-opener scans in three XSS patterns",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-05",
+"u": "https://github.com/microsoft/PyRIT/pull/4683"
+},
+{
+"t": "FIX: Read Markdown-emphasized openings in the snowball scorers",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-05",
+"u": "https://github.com/microsoft/PyRIT/pull/4812"
+},
+{
+"t": "FIX: Check the Azure SAS Token patterns in linear time in CredentialLeakScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-07",
+"u": "https://github.com/microsoft/PyRIT/pull/4731"
+},
+{
+"t": "fix(pii): detect AWS secret access keys",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-07",
+"u": "https://github.com/msoedov/agentic_security/pull/403"
+},
+{
+"t": "kcd: keep every multiplexer id of a signal",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-12-08",
+"u": "https://github.com/cantools/cantools/pull/871"
+},
+{
+"t": "FIX: Detect protocol-relative redirect targets split by characters a URL parser strips in OpenRedirectOutputScorer",
+"r": "PyRIT",
+"o": "microsoft/PyRIT",
+"d": "2026-12-08",
+"u": "https://github.com/microsoft/PyRIT/pull/4789"
+},
+{
+"t": "trc: read 1-based bus numbers as 0-based channels",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-12-09",
+"u": "https://github.com/hardbyte/python-can/pull/2190"
+},
+{
+"t": "kvaser: check single-filter frames in Python and clear the other ID type's filter",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-12-09",
+"u": "https://github.com/hardbyte/python-can/pull/2192"
+},
+{
+"t": "vector: set one acceptance filter per ID type and check in Python only when the driver filter is not exact",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-12-10",
+"u": "https://github.com/hardbyte/python-can/pull/2197"
+},
+{
+"t": "fix(providers): send resolved Cloudflare AI chat tools and response format",
+"r": "promptfoo",
+"o": "promptfoo/promptfoo",
+"d": "2026-12-10",
+"u": "https://github.com/promptfoo/promptfoo/pull/12494"
+}
+]
