@@ -261,6 +261,7 @@
           title: st.querySelector(".hero-title"),
           name: st.querySelector(".hero-name"),
           sub: st.querySelector(".hero-sub"),
+          story: st.querySelector(".hero-story"),
           boot: st.querySelector("[data-boot]"),
           cue: st.querySelector(".hero-cue"),
           canvas: st.querySelector("[data-rose]"),
@@ -312,10 +313,12 @@
       /* front layer: rises and fades first */
       /* gone before it can rise into the growing wordmark (30px apart on a phone) */
       var front = (1 - ramp(p, 0.03, 0.16)).toFixed(3);
-      [heroRefs.name, heroRefs.sub].forEach(function (el) {
+      [heroRefs.name, heroRefs.sub, heroRefs.story].forEach(function (el) {
         if (!el) return;
         el.style.opacity = front;
         el.style.transform = "translate3d(0," + (-e * 60).toFixed(1) + "px,0)";
+        /* once faded out it must not take clicks or keyboard focus */
+        el.style.visibility = front < 0.02 ? "hidden" : "";
       });
       if (heroRefs.boot) heroRefs.boot.style.opacity = front;
       if (heroRefs.cue) heroRefs.cue.style.opacity = (1 - ramp(p, 0.02, 0.1)).toFixed(3);
