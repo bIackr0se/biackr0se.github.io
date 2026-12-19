@@ -27,10 +27,10 @@ domains:
 # stats and spotlight mirror data/publications.yaml by hand; update together
 # (see the header note there).
 stats:
-  - n: "12"
+  - n: "13"
     label: peer-reviewed papers
-    sub: IEEE / Springer / MDPI, 2025-2026
-  - n: "8"
+    sub: IEEE / Springer / MDPI, 2025-2027
+  - n: "9"
     label: accepted in 2026 alone
     sub: adversarial ML, LLM agents, OT security
   - n: "3"
