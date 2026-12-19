@@ -5,7 +5,7 @@ description: "Jaafer Rahmani. Security engineer and PhD researcher. AI red teami
 
 ## whoami
 
-I am a PhD researcher in adversarial machine learning, and I work on both sides of AI security. On the attack side, I red-team ML models, LLM agents and RAG pipelines; on the defense side, I build the ML-driven detection that protects enterprise and industrial networks against attackers who adapt. So far this work has produced twelve peer-reviewed papers and three published CVEs; moreover, I prefer attacks that others can reproduce.
+I am a PhD researcher in adversarial machine learning, and I work on both sides of AI security. On the attack side, I red-team ML models, LLM agents and RAG pipelines; on the defense side, I build the ML-driven detection that protects enterprise and industrial networks against attackers who adapt. So far this work has produced thirteen peer-reviewed papers and three published CVEs; moreover, I prefer attacks that others can reproduce.
 
 ## current
 
@@ -38,7 +38,7 @@ Affiliations: OWASP member.
 
 ## publications
 
-I have twelve peer-reviewed papers, published or accepted, in IEEE, Springer and MDPI venues from 2025 to 2026. In particular, they cover SIEM frameworks for OT anomaly detection, testbeds for MITRE-mapped attack emulation, public datasets for ML-based intrusion detection, PROFINET intrusion detection, agentic LLM security analysts and the prompt-injection attacks that subvert them, reinforcement-learning incident response for IT/OT, and adversarial campaign evaluation of ML-based intrusion detection. The [work page]({{< relref "/projects" >}}#papers) lists each paper with its venue and status.
+I have thirteen peer-reviewed papers, published or accepted, in IEEE, Springer and MDPI venues from 2025 to 2027. In particular, they cover SIEM frameworks for OT anomaly detection, testbeds for MITRE-mapped attack emulation, public datasets for ML-based intrusion detection, PROFINET intrusion detection, agentic LLM security analysts and the prompt-injection attacks that subvert them, reinforcement-learning incident response for IT/OT, adversarial campaign evaluation of ML-based intrusion detection, and how preprocessing decides whether a Modbus anomaly detector transfers between industrial sites and resists evasion. The [work page]({{< relref "/projects" >}}#papers) lists each paper with its venue and status.
 
 ## contact
 
