@@ -1,42 +1,56 @@
 ---
-title: "What comes after 0, 1, 3, 5?"
+title: "A board game with a memory"
 date: 2026-12-26
-description: "The jump from 3 to 5 is 2. How many pairs of numbers in the list are 2 apart? Add one to your count. That's how far to jump from 5."
+description: "Imagine a board that goes on forever. The squares are numbered 0, 1, 2, 3 and so on. Put your piece on zero and mark that square with a pencil. You'll need that mark again."
 tags: ["Mathematics", "Lean 4"]
 build:
   list: local
 ---
 
-## The next number is 8
+## The first few moves
 
-The pairs (1, 3) and (3, 5) both differ by 2. Add one to the count and you get a jump of 3. So the next number is 5 + 3 = **8**.
+Move one square forward to 1. Mark it, too. From now on, mark every square you land on.
 
-Use the same rule after each jump. Now the list is **0, 1, 3, 5, 8**. The last jump was 3. Can you find all the pairs that differ by 3? The numbers in a pair can be anywhere in the list.
+You just moved one square, so look for pairs of marks one square apart. There's only one pair, 0 and 1.
+
+Here's the rule. **Count the pairs, add one, and move that many squares.** One pair gives you a move of two squares. You land on **3**.
+
+Since you moved two squares, look for marks two squares apart. Only 1 and 3 qualify, so you move two squares again and land on **5**. Now you have two pairs, (1, 3) and (3, 5). That takes you three squares forward to **8**.
+
+## Where do you go from 8?
+
+You've marked **0, 1, 3, 5 and 8**. This time you're looking for marks three squares apart.
+
+The obvious pair is 5 and 8. If that were the only one, you'd move two squares and land on 10.
+
+But there's still that pencil mark you made at the very beginning. Zero and 3 are three squares apart, too. It doesn't matter that you stopped at 1 on the way.
+
+So you have two pairs. You move three squares and land on **11**.
 
 <details>
-<summary>Check the next number</summary>
-<p>The pairs are 0 and 3, and 5 and 8. Two pairs give another jump of 3, so the list continues with <strong>11</strong>.</p>
+<summary>Try one more move. Where do you land after 11?</summary>
+<p>You're still looking for marks three squares apart. You have the two old pairs, (0, 3) and (5, 8), plus a new one, (8, 11). Three pairs mean you move four squares. You land on <strong>15</strong>.</p>
 </details>
 
-Paul Agyemang called this the [step-echo sequence](https://oeis.org/A399492). He asked how fast the numbers grow as you keep adding terms. I worked on one part of that question. In a list of a given length, how often can the same big jump occur?
+The squares you visit form what Paul Agyemang calls the [step-echo sequence](https://oeis.org/A399492). He asked how fast the numbers grow. In terms of the game, if you know how many moves you've made, how far along the board could you be?
 
-## How often can a jump repeat?
+## What I could prove
 
-Look at the two jumps of 2 in **0, 1, 3, 5, 8**. After the first one, the list jumped by 2 again. After the second, it jumped by 3.
+I worked on one part of that question. How often can you make a long move, say, 20 squares?
 
-There is a reason the second answer had to be bigger. Every time you jump by 2, you create a new pair of numbers that differ by 2. All the old pairs still count. So each time the rule sees a jump of 2, it gives a bigger answer than it did last time.
+Think back to how you got to 8 and then to 11. Both moves were three squares long. At 8 you had two pairs of marks three squares apart. At 11 you still had both pairs, plus a new one, (8, 11).
 
-That works for any jump size. It also lets us reason backwards. Suppose you find ten jumps of 20. Look at the jump just before each one. You must find ten different sizes. Each of those ten sizes must have turned up as a difference between **at least 19 pairs** of numbers. Otherwise the rule could never have given 20.
+That's true every time you repeat a move. You add at least one new pair of marks that far apart, and all the old marks are still there. So the move that follows has to get longer.
 
-That gives a way to limit how often a large jump can happen. Count how many different sizes have enough pairs to produce it.
+Suppose you moved 20 squares ten times. What did you do just before each of those moves? If the same move had led to 20 twice, the second time it would have had to give you more than 20. That rules out a repeat. So you need ten different distances, each with at least 19 pairs of marks.
 
-## What I proved
+If you can find only six such distances on the board, you could have made at most six moves of 20 squares.
 
-I used [Lean](https://lean-lang.org/), a program that checks mathematical arguments, to verify that counting rule for every jump size greater than one. [Left to Solve merged the proof](https://github.com/lefttosolve2/open-math-agents/pull/376533) as part of a larger argument. The question of how fast the sequence grows remains open.
+I used Lean, a program that checks mathematical proofs, to verify this argument for every move length greater than one. [Left to Solve merged my contribution](https://github.com/lefttosolve2/open-math-agents/pull/376533). The question of how fast the sequence grows is still open.
 
-## A second sequence
+## Another way to count
 
-The numbers **1, 9, 30, 70, 135** count the dots in pyramids built from octagonal layers. Here the question was whether one formula gives the right count for every pyramid size.
+In a second project, the dots form the layers of an eight-sided pyramid. As you add layers, the total number of dots goes from **1 to 9 to 30 to 70 to 135**. Can one formula give the whole list?
 
 Left to Solve merged my [statement](https://github.com/lefttosolve2/open-math-agents/pull/8432) and [proof](https://github.com/lefttosolve2/open-math-agents/pull/13195) of [Simon Plouffe's formula](https://oeis.org/A002414). I used AI agents to help write both projects in Lean.
 
