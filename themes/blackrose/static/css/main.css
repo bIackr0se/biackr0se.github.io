@@ -606,6 +606,7 @@ a.pub-row:hover .pub-title { color: var(--rose); }
 /* In a single page the head is the narrow text column, so the rose would sit
    behind the standfirst; it fades back there and moves beside the column
    when the screen has room. */
+.page-head .inner-rose { right: 0; }
 .post-head .inner-rose { opacity: 0.22; }
 /* 1480px: the column edge plus the rose's 24rem offset stays inside the viewport. */
 @media (min-width: 1480px) {
